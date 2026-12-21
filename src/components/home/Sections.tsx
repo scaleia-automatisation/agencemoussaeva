@@ -1,9 +1,124 @@
 import Link from "next/link";
-import { PoleGlyph } from "@/components/PoleGlyph";
+import { KeyCluster, type KeyTone } from "@/components/Keys";
+import { Quiz } from "@/components/home/Quiz";
 import { poles } from "@/lib/content/poles";
-import { getServicesByPole } from "@/lib/catalog";
+import type { ServicePage, Tool } from "@/lib/content/types";
+import { getServices } from "@/lib/catalog";
 import { routes } from "@/lib/nav";
 
+/* ───────── Bandeau des outils : noms en toutes lettres, défilement lent ───────── */
+export function ToolsStrip({ tools }: { tools: Tool[] }) {
+  if (tools.length === 0) return null;
+  const row = [...tools, ...tools];
+  return (
+    <section aria-label="Outils que nous utilisons" className="border-y-[1.5px] border-nuit bg-white py-5">
+      <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+        <ul className="anim-marquee flex w-max items-center gap-14 pr-14">
+          {row.map((t, i) => (
+            <li key={`${t.slug}-${i}`} aria-hidden={i >= tools.length || undefined} className="flex items-center gap-3 whitespace-nowrap">
+              {t.logo ? (
+                <img src={t.logo} alt={i < tools.length ? `Logo ${t.name}` : ""} className="h-7 w-auto" loading="lazy" />
+              ) : (
+                <span className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight text-encre/80">{t.name}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Quiz d'orientation ───────── */
+export async function QuizSection() {
+  const services = (await getServices()).map((s) => ({ slug: s.slug, navLabel: s.navLabel, intro: s.intro }));
+  return (
+    <section className="relative isolate overflow-hidden py-24 sm:py-32" aria-labelledby="quiz-titre">
+      <div className="bloom right-[-10%] top-[20%] h-[28rem] w-[28rem] bg-ciel" />
+      <div className="shell grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+        <div className="relative">
+          <h2 id="quiz-titre" className="h-section max-w-[13ch]">Par où commencer ? Trois questions suffisent.</h2>
+          <p className="lede mt-6 max-w-md text-ardoise">
+            Répondez en trente secondes : nous vous indiquons le service qui aura le plus d'effet sur votre activité. Rien n'est enregistré.
+          </p>
+          <svg viewBox="0 0 220 120" className="mt-8 hidden h-28 w-52 text-nuit lg:block" aria-hidden="true">
+            <path d="M8 20 C 70 0, 140 20, 150 60 C 158 92, 120 100, 112 78 C 104 56, 150 50, 204 96" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M186 98 L206 98 L200 78" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+        <Quiz services={services} />
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Les services, en grandes cartes colorées ───────── */
+const look: Record<string, { card: string; key: KeyTone; word: string; dark?: boolean }> = {
+  "acquisition-developpement-commercial": { card: "bg-[linear-gradient(135deg,#e4edff,#bfd3ff)]", key: "bleu", word: "Leads" },
+  "communication-digitale-visibilite": { card: "bg-[linear-gradient(135deg,#e2f9fd,#aee8f3)]", key: "lilas", word: "Social" },
+  "creation-web-solutions-digitales": { card: "bg-[linear-gradient(135deg,#efecff,#d2caff)]", key: "blanc", word: "Web" },
+  "automatisation-intelligence-artificielle": { card: "bg-[radial-gradient(80%_90%_at_85%_50%,#0f3a52,#080b12_70%)]", key: "signal", word: "IA", dark: true },
+  "conseil-transformation-entreprises": { card: "bg-[linear-gradient(135deg,#ffffff,#e6ebf2)]", key: "nuit", word: "Plan" },
+};
+
+function ServiceCard({ s, flip, anchor }: { s: ServicePage; flip: boolean; anchor?: string }) {
+  const l = look[s.slug] ?? { card: "bg-white", key: "bleu" as KeyTone, word: s.navLabel.slice(0, 3) };
+  const pole = poles.find((p) => p.id === s.pole);
+  const prestations = s.prestations.filter((x) => x.active).slice(0, 4);
+  return (
+    <article
+      id={anchor}
+      className={`${l.card} ${l.dark ? "on-dark text-white" : ""} grid scroll-mt-28 grid-cols-1 items-center gap-8 overflow-hidden rounded-[2.25rem] border-[1.5px] border-nuit p-7 shadow-[8px_8px_0_var(--color-nuit)] sm:p-12 lg:grid-cols-2 lg:gap-12`}
+    >
+      <div className={flip ? "lg:order-2" : ""}>
+        {pole && <p className={`text-sm font-semibold ${l.dark ? "text-sable" : "text-ardoise"}`}>{pole.name}</p>}
+        <h3 className="mt-3 text-[clamp(1.9rem,3.4vw,2.75rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">{s.navLabel}</h3>
+        <p className={`mt-5 max-w-[34rem] ${l.dark ? "text-white/80" : "text-encre/80"}`}>{s.intro}</p>
+        {prestations.length > 0 && (
+          <ul className="mt-7 flex flex-wrap gap-2">
+            {prestations.map((x) => (
+              <li key={x.id} className={`rounded-full border px-3.5 py-1.5 text-sm ${l.dark ? "border-white/25" : "border-nuit/20 bg-white/60"}`}>{x.name}</li>
+            ))}
+          </ul>
+        )}
+        <Link href={routes.service(s.slug)} className="btn btn-light mt-9" data-event="cta_click" data-cta={`service_${s.slug}`}>
+          Découvrir ce service
+        </Link>
+      </div>
+      <div className={`flex justify-center ${flip ? "lg:order-1" : ""}`}>
+        <div className="anim-float origin-center -my-12 scale-[0.7] sm:my-0 sm:scale-100">
+          <KeyCluster keys={[{ x: 0, y: 0, w: 2, h: 2, tone: l.key, label: l.word, size: "xl" }]} cols={2} rows={2} unit={140} thickness={22} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export async function ServiceCards() {
+  const services = await getServices();
+  const seen = new Set<string>();
+  return (
+    <section className="py-24 sm:py-32" aria-labelledby="services-titre">
+      <div className="shell">
+        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+          <h2 id="services-titre" className="h-section max-w-[15ch]">Trois pôles, cinq façons de faire grandir votre entreprise.</h2>
+          <p className="lede max-w-md text-ardoise lg:justify-self-end">
+            Marketing et acquisition, web et applications, IA et performance : chaque service peut intervenir seul ou avec les autres.
+          </p>
+        </div>
+        <div className="mt-16 grid gap-10">
+          {services.map((s, i) => {
+            const anchor = seen.has(s.pole) ? undefined : `pole-${s.pole}`;
+            seen.add(s.pole);
+            return <ServiceCard key={s.slug} s={s} flip={i % 2 === 1} anchor={anchor} />;
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Frictions ───────── */
 const frictions = [
   { pain: "Manque de clients", answer: "Un système d'acquisition qui génère des demandes chaque mois, mesuré de bout en bout.", href: routes.service("acquisition-developpement-commercial") },
   { pain: "Manque de visibilité", answer: "Une marque claire, des réseaux sociaux animés et une présence sur Google et les moteurs IA.", href: routes.service("communication-digitale-visibilite") },
@@ -15,105 +130,26 @@ const frictions = [
 
 export function Frictions() {
   return (
-    <section className="bg-brume py-24 sm:py-32" aria-labelledby="frictions-titre">
+    <section className="bg-white py-24 sm:py-32" aria-labelledby="frictions-titre">
       <div className="shell">
-        <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
-          <h2 id="frictions-titre" className="h-section max-w-[15ch]">Ce qui freine votre croissance a une réponse.</h2>
-          <p className="lede measure text-ardoise lg:justify-self-end">
-            Six situations que nous rencontrons chez la plupart des dirigeants que nous accompagnons, et la façon dont nous les traitons.
-          </p>
-        </div>
-
-        <div className="mt-14 border-t border-encre/15">
-          <div className="hidden grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 py-4 text-sm text-ardoise md:grid">
-            <p>Vous constatez</p>
-            <p>Ce qu'ACP met en place</p>
-          </div>
-          <ul>
-            {frictions.map((f) => (
-              <li key={f.pain} className="border-t border-encre/10 first:border-encre/15">
-                <Link
-                  href={f.href}
-                  className="group grid gap-2 py-6 transition-colors md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-8 md:py-7"
-                >
-                  <span className="text-lg font-semibold tracking-tight md:text-xl">{f.pain}</span>
-                  <span className="flex items-start justify-between gap-6 text-ardoise">
-                    <span className="max-w-[46ch]">{f.answer}</span>
-                    <svg viewBox="0 0 24 24" className="mt-1 h-5 w-5 shrink-0 text-bleu opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
-                      <path d="M4 12h15m-5-6 6 6-6 6" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <h2 id="frictions-titre" className="h-section max-w-[17ch]">Ce qui freine votre croissance a une réponse.</h2>
+        <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {frictions.map((f) => (
+            <li key={f.pain}>
+              <Link href={f.href} className="group flex h-full flex-col rounded-[1.75rem] border-[1.5px] border-encre/15 bg-brume p-7 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-nuit hover:shadow-[6px_6px_0_var(--color-nuit)]">
+                <span className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight">{f.pain}</span>
+                <span className="mt-3 text-ardoise">{f.answer}</span>
+                <span className="mt-auto pt-6 text-sm font-semibold text-bleu">Voir la solution</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
-export async function Poles() {
-  const servicesByPole = await getServicesByPole();
-  return (
-    <section className="bg-white py-24 sm:py-32" aria-labelledby="poles-titre" style={{ ["--glyph-bg" as string]: "#fff" }}>
-      <div className="shell">
-        <h2 id="poles-titre" className="h-section max-w-[16ch]">Trois pôles, une seule exigence : vos résultats.</h2>
-        <p className="lede measure mt-6 text-ardoise">
-          Nous combinons stratégie, marketing, création de solutions numériques et intelligence artificielle. Chaque pôle peut intervenir seul ou avec les autres.
-        </p>
-
-        <div className="mt-16 grid gap-5 lg:grid-cols-3">
-          {poles.map((p) => {
-            const pages = servicesByPole(p.id);
-            const prestations = pages.flatMap((s) => s.prestations.filter((x) => x.active));
-            return (
-              <article
-                key={p.id}
-                id={`pole-${p.id}`}
-                className="group relative flex scroll-mt-28 flex-col rounded-[1.75rem] border border-trait bg-brume/60 p-7 transition-[border-color,background-color] duration-300 hover:border-encre/25 hover:bg-white sm:p-9"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="text-sm tabular-nums text-ardoise">Pôle {p.index}</span>
-                  <PoleGlyph pole={p.id} className="h-16 w-24 text-encre" />
-                </div>
-                <h3 className="h-card mt-8 font-semibold">{p.name}</h3>
-                <p className="mt-3 text-ardoise">{p.promise}</p>
-
-                <ul className="mt-7 space-y-2.5">
-                  {p.benefits.map((b) => (
-                    <li key={b} className="flex gap-3 text-[0.97rem]">
-                      <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-8 border-t border-trait pt-6">
-                  <p className="text-sm text-ardoise">Prestations</p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {prestations.map((x) => (
-                      <li key={x.id} className="rounded-full border border-trait bg-white px-3 py-1 text-sm">{x.name}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-auto flex flex-col gap-1 pt-8">
-                  {pages.map((s) => (
-                    <Link key={s.slug} href={routes.service(s.slug)} className="link text-[0.95rem] font-semibold text-bleu" data-event="cta_click" data-cta={`pole_${s.slug}`}>
-                      {s.navLabel}
-                    </Link>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
+/* ───────── Pourquoi ACP ───────── */
 const reasons = [
   { title: "Orientés résultats", text: "Chaque action part d'un objectif mesurable : demandes reçues, ventes, heures gagnées. Nous suivons ces indicateurs avec vous." },
   { title: "Une équipe, toutes les compétences", text: "Marketing, web, automatisation et IA sous le même toit. Vous n'avez plus à coordonner plusieurs prestataires." },
@@ -123,17 +159,18 @@ const reasons = [
 
 export function WhyAcp() {
   return (
-    <section className="on-dark bg-encre py-24 text-white sm:py-32" aria-labelledby="pourquoi-titre">
+    <section className="relative isolate overflow-hidden py-24 sm:py-32" aria-labelledby="pourquoi-titre">
+      <div className="bloom left-[-8%] top-[10%] h-[26rem] w-[26rem] bg-lagon" />
       <div className="shell grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <h2 id="pourquoi-titre" className="h-section max-w-[12ch]">Pourquoi choisir ACP ?</h2>
-          <p className="lede mt-6 max-w-md text-sable">{"Plus de croissance. Moins de contraintes. Plus de performance."}</p>
+          <p className="lede mt-6 max-w-md text-ardoise">Plus de croissance. Moins de contraintes. Plus de performance.</p>
         </div>
-        <dl className="grid gap-px overflow-hidden rounded-[1.75rem] bg-trait-nuit sm:grid-cols-2">
+        <dl className="grid gap-6 sm:grid-cols-2">
           {reasons.map((r) => (
-            <div key={r.title} className="bg-encre p-8 sm:p-10">
-              <dt className="text-lg font-semibold">{r.title}</dt>
-              <dd className="mt-3 text-sable">{r.text}</dd>
+            <div key={r.title} className="card-pop p-8">
+              <dt className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight">{r.title}</dt>
+              <dd className="mt-3 text-ardoise">{r.text}</dd>
             </div>
           ))}
         </dl>
@@ -142,6 +179,7 @@ export function WhyAcp() {
   );
 }
 
+/* ───────── Méthode ───────── */
 const steps = [
   { title: "Comprendre vos besoins", text: "Un échange pour saisir votre activité, vos clients et vos objectifs." },
   { title: "Identifier les opportunités", text: "Nous repérons les leviers les plus rentables, chiffres à l'appui." },
@@ -152,17 +190,17 @@ const steps = [
 
 export function Method() {
   return (
-    <section className="bg-brume py-24 sm:py-32" aria-labelledby="methode-titre">
+    <section className="bg-white py-24 sm:py-32" aria-labelledby="methode-titre">
       <div className="shell">
         <h2 id="methode-titre" className="h-section max-w-[14ch]">Notre méthode, en cinq étapes.</h2>
-        <ol className="relative mt-16 grid gap-10 md:grid-cols-5 md:gap-6">
-          <span aria-hidden="true" data-draw className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-encre/20 md:left-0 md:top-[7px] md:h-px md:w-full" />
+        <ol className="mt-16 grid gap-5 md:grid-cols-5">
           {steps.map((s, i) => (
-            <li key={s.title} className="relative pl-10 md:pl-0 md:pt-12">
-              <span aria-hidden="true" className={`absolute left-0 top-1 h-[15px] w-[15px] rounded-full border-2 md:top-0 ${i === steps.length - 1 ? "border-signal bg-signal" : "border-encre/40 bg-brume"}`} />
-              <p className="text-sm tabular-nums text-ardoise">Étape {i + 1}</p>
-              <h3 className="mt-2 text-lg font-semibold leading-snug">{s.title}</h3>
-              <p className="mt-2 text-[0.97rem] text-ardoise">{s.text}</p>
+            <li key={s.title} className={`flex flex-col rounded-[1.5rem] border-[1.5px] p-6 ${i === steps.length - 1 ? "border-nuit bg-nuit text-white" : "border-encre/15 bg-brume"}`}>
+              <span className={`flex h-11 w-11 items-center justify-center rounded-xl border-[1.5px] font-[family-name:var(--font-display)] text-lg font-extrabold ${i === steps.length - 1 ? "border-signal bg-signal text-nuit" : "border-nuit bg-white shadow-[3px_3px_0_var(--color-nuit)]"}`}>
+                {i + 1}
+              </span>
+              <h3 className="mt-6 text-lg font-bold leading-snug">{s.title}</h3>
+              <p className={`mt-2 text-[0.97rem] ${i === steps.length - 1 ? "text-sable" : "text-ardoise"}`}>{s.text}</p>
             </li>
           ))}
         </ol>

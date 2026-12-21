@@ -9,3 +9,14 @@
 - **Rythme** : alternance nuit / brume / blanc ; contenu aligné à gauche ; grilles 5/7.
 - **Mouvement** : une animation d'ouverture, un tracé de la ligne de méthode au scroll, micro-interactions au survol (flèches, bordures). `prefers-reduced-motion` respecté.
 - **Accessibilité** : contrastes AA (ardoise `#4A5466` sur brume, sable `#A3ADBD` sur nuit), focus visible, lien d'évitement, cibles ≥ 44 px, navigation clavier du menu (Échap).
+
+## Refonte « Les Touches » (inspirée de la DA Growth Room, sans reprise de ses textes, images ni code)
+
+- Fond clair `brume` avec halos flous (`.bloom` : ciel, lagon, lilas) et un grain léger sur toute la page.
+- Titres en Bricolage Grotesque (700 à 800), texte courant en Manrope.
+- Boutons pilules à bordure `nuit` et ombre décalée franche (`.btn-primary` dégradé bleu, `.btn-light` blanc) ; ils s'enfoncent au clic comme une touche. Sur fond sombre (`.on-dark`), l'ombre passe en `signal`.
+- Cartes `.card-pop` : filet sombre et ombre décalée de 6 px.
+- Touches de clavier isométriques en CSS pur (`components/Keys.tsx`) qui portent les leviers ACP (IA, WhatsApp, SEO, CRM…).
+- Accueil : hero + plateau de touches, bandeau défilant des outils, quiz d'orientation en trois questions (aucune donnée envoyée), cinq grandes cartes services colorées en alternance.
+- Témoignages : mise en page propre à ACP (une parole à la fois en grand, liste des clients à côté), affichée seulement s'il existe un témoignage réel et consenti.
+- Le pied de page reste sur fond `nuit`.
