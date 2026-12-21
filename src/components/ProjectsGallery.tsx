@@ -1,18 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { projectCategories } from "@/lib/content/categories";
 import type { Project, ProjectCategory } from "@/lib/content/types";
 
-export const projectCategories: { id: ProjectCategory; label: string }[] = [
-  { id: "automatisation", label: "Automatisation" },
-  { id: "ia", label: "IA" },
-  { id: "sites-web", label: "Sites web" },
-  { id: "e-commerce", label: "E-commerce" },
-  { id: "applications-mobiles", label: "Applications mobiles" },
-  { id: "saas", label: "SaaS" },
-  { id: "marketing-digital", label: "Marketing digital" },
-  { id: "identite-visuelle", label: "Identité visuelle" },
-];
+
 
 export function ProjectsGallery({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<ProjectCategory | "all">("all");
@@ -56,6 +48,8 @@ export function ProjectsGallery({ projects }: { projects: Project[] }) {
               <h3 className="mt-1 text-xl font-semibold tracking-tight">{p.name}</h3>
               <p className="mt-3 text-ardoise">{p.summary}</p>
               <dl className="mt-5 space-y-3 text-[0.95rem]">
+                {p.context && <div><dt className="font-semibold">Contexte</dt><dd className="text-ardoise">{p.context}</dd></div>}
+                {p.objective && <div><dt className="font-semibold">Objectif</dt><dd className="text-ardoise">{p.objective}</dd></div>}
                 <div><dt className="font-semibold">Problématique</dt><dd className="text-ardoise">{p.problem}</dd></div>
                 <div><dt className="font-semibold">Solution apportée</dt><dd className="text-ardoise">{p.solution}</dd></div>
                 {p.verifiedResults.length > 0 && (

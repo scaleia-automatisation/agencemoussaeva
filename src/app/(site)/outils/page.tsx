@@ -1,7 +1,7 @@
 import { CtaBand } from "@/components/CtaBand";
 import { PageHeader } from "@/components/PageHeader";
 import { ToolsGrid } from "@/components/ToolsGrid";
-import { publishedTools } from "@/lib/content/collections";
+import { getTools } from "@/lib/catalog";
 import type { ToolCategory } from "@/lib/content/types";
 import { routes } from "@/lib/nav";
 import { pageMetadata } from "@/lib/seo";
@@ -14,7 +14,8 @@ export const metadata = pageMetadata({
 
 const order: ToolCategory[] = ["Intelligence artificielle", "Automatisation", "Création web", "Développement", "Marketing", "Analyse et performance", "CRM et communication"];
 
-export default function ToolsPage() {
+export default async function ToolsPage() {
+  const publishedTools = await getTools();
   const groups = order.map((c) => ({ c, tools: publishedTools.filter((t) => t.category === c) })).filter((g) => g.tools.length);
   return (
     <>

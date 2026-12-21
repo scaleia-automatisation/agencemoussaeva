@@ -4,31 +4,33 @@ import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
-import { priceLabel } from "@/components/PriceTag";
+import { prestationPrice } from "@/components/PriceTag";
 import { site } from "@/config/site";
 import { poleById } from "@/lib/content/poles";
-import { activeServices, serviceBySlug } from "@/lib/content/services";
+import { getService, getServices } from "@/lib/catalog";
 import { routes } from "@/lib/nav";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return activeServices.map((s) => ({ slug: s.slug }));
+// Les services créés dans l'administration sont générés à la demande puis mis en cache.
+export const dynamicParams = true;
+export const revalidate = 300;
+export async function generateStaticParams() {
+  return (await getServices()).map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const s = serviceBySlug((await params).slug);
+  const s = await getService((await params).slug);
   if (!s) return {};
   return pageMetadata({ title: s.seoTitle, description: s.seoDescription, path: routes.service(s.slug) });
 }
 
 export default async function ServicePage({ params }: Props) {
-  const s = serviceBySlug((await params).slug);
+  const s = await getService((await params).slug);
   if (!s) notFound();
   const pole = poleById(s.pole);
-  const related = activeServices.filter((x) => x.slug !== s.slug).slice(0, 4);
+  const related = (await getServices()).filter((x) => x.slug !== s.slug).slice(0, 4);
 
   const serviceLd = {
     "@context": "https://schema.org",
@@ -116,7 +118,10 @@ export default async function ServicePage({ params }: Props) {
               <li key={p.id} className="flex flex-col rounded-[1.75rem] border border-trait bg-white p-7">
                 <h3 className="text-lg font-semibold">{p.name}</h3>
                 <p className="mt-2 text-[0.97rem] text-ardoise">{p.summary}</p>
-                <p className="mt-6 text-xl font-semibold tracking-tight">{priceLabel(p.pricing)}</p>
+                <p className="mt-6 text-xl font-semibold tracking-tight">{prestationPrice(p)}</p>
+                {(p.documents?.length ?? 0) > 0 && (
+                  <ul className="mt-3 space-y-1 text-sm">{p.documents!.map((d) => <li key={d.url}><a href={d.url} target="_blank" rel="noopener noreferrer" className="link">{d.label}</a></li>)}</ul>
+                )}
                 <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 pt-2 text-sm font-semibold">
                   <Link href={`${routes.quote}?prestation=${p.id}`} className="link text-bleu">Demander un devis</Link>
                   <Link href={routes.booking} className="link">Réserver un appel</Link>

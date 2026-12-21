@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { site } from "@/config/site";
 import type { SiteSettings } from "@/lib/settings";
-import { legalNav, mainNav, routes, servicesMenu } from "@/lib/nav";
+import { legalNav, mainNav, routes, type ServicesMenu } from "@/lib/nav";
 
-export function Footer({ settings }: { settings: SiteSettings }) {
+export function Footer({ settings, servicesMenu }: { settings: SiteSettings; servicesMenu: ServicesMenu }) {
   const c = settings.contact;
   const place = [c.street, c.city, c.country].filter(Boolean).join(", ");
   const year = new Date().getFullYear();

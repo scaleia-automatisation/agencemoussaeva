@@ -2,12 +2,15 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { getSiteSettings } from "@/lib/settings";
+import { getServices } from "@/lib/catalog";
+import { buildServicesMenu } from "@/lib/nav";
 
 export default async function NotFound() {
-  const settings = await getSiteSettings();
+  const [settings, services] = await Promise.all([getSiteSettings(), getServices()]);
+  const menu = buildServicesMenu(services);
   return (
     <>
-      <Header />
+      <Header servicesMenu={menu} />
       <main id="contenu" className="on-dark bg-nuit text-white">
         <div className="shell flex min-h-[80svh] flex-col justify-center pb-20 pt-36">
           <p className="text-sable">Erreur 404</p>
@@ -18,7 +21,7 @@ export default async function NotFound() {
           </div>
         </div>
       </main>
-      <Footer settings={settings} />
+      <Footer settings={settings} servicesMenu={menu} />
     </>
   );
 }

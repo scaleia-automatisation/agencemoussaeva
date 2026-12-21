@@ -4,16 +4,20 @@
  */
 export type PoleId = "marketing-acquisition" | "web-applications" | "ia-performance";
 
+export type Recurrence = "once" | "setup" | "monthly";
 export type Pricing =
   | { mode: "quote" } // tarif sur devis
-  | { mode: "from"; amount: number; currency: "XOF" } // à partir de
-  | { mode: "fixed"; amount: number; currency: "XOF" }; // prix fixe
+  | { mode: "from"; amount: number; currency: "XOF"; recurrence?: Recurrence; unit?: string | null } // à partir de
+  | { mode: "fixed"; amount: number; currency: "XOF"; recurrence?: Recurrence; unit?: string | null }; // prix fixe
 
 export interface Prestation {
   id: string;
   name: string;
   summary: string;
   pricing: Pricing;
+  /** Tarifs complémentaires (ex. abonnement mensuel en plus de l'installation). */
+  extraPricing?: Pricing[];
+  documents?: { label: string; url: string }[];
   active: boolean;
 }
 
@@ -41,6 +45,7 @@ export interface ServicePage {
   process: { title: string; text: string }[];
   prestations: Prestation[];
   faq: { q: string; a: string }[];
+  image?: string | null;
   active: boolean;
 }
 
@@ -61,6 +66,8 @@ export interface Project {
   sector: string;
   categories: ProjectCategory[];
   summary: string;
+  context?: string | null;
+  objective?: string | null;
   problem: string;
   solution: string;
   technologies: string[];

@@ -1,5 +1,5 @@
 import { poles } from "./content/poles";
-import { servicesByPole } from "./content/services";
+import type { ServicePage } from "./content/types";
 
 export const routes = {
   home: "/",
@@ -19,10 +19,14 @@ export const routes = {
   terms: "/conditions-generales",
 } as const;
 
-export const servicesMenu = poles.map((pole) => ({
-  pole,
-  links: servicesByPole(pole.id).map((s) => ({ label: s.navLabel, href: routes.service(s.slug) })),
-}));
+export type ServicesMenu = { pole: (typeof poles)[number]; links: { label: string; href: string }[] }[];
+
+export function buildServicesMenu(services: ServicePage[]): ServicesMenu {
+  return poles.map((pole) => ({
+    pole,
+    links: services.filter((s) => s.pole === pole.id).map((s) => ({ label: s.navLabel, href: routes.service(s.slug) })),
+  }));
+}
 
 export const mainNav = [
   { label: "Projets", href: routes.projects },
