@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
 import { mainNav, routes, type ServicesMenu } from "@/lib/nav";
 
-/** Pages dont l'en-tête démarre sur un fond sombre (hero ou bandeau de page). */
+/** En-tête clair : transparent en haut de page, verre dépoli blanc dès que l'on fait défiler. */
 export function Header({ servicesMenu }: { servicesMenu: ServicesMenu }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -46,8 +46,8 @@ export function Header({ servicesMenu }: { servicesMenu: ServicesMenu }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
-        solid ? "bg-nuit/85 shadow-[0_1px_0_var(--color-trait-nuit)] backdrop-blur-xl" : "bg-transparent"
-      } on-dark text-white`}
+        solid ? "bg-white/80 shadow-[0_1.5px_0_var(--color-nuit)] backdrop-blur-xl" : "bg-transparent"
+      } text-encre`}
     >
       <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
         <Link href="/" className="rounded-md" aria-label="ACP, retour à l'accueil">
@@ -58,7 +58,7 @@ export function Header({ servicesMenu }: { servicesMenu: ServicesMenu }) {
           <div ref={servicesRef} className="relative">
             <button
               type="button"
-              className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.95rem] transition-colors hover:text-white ${isActive(routes.services) ? "text-white" : "text-white/75"}`}
+              className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.95rem] transition-colors hover:text-nuit ${isActive(routes.services) ? "font-semibold text-nuit" : "text-encre/75"}`}
               aria-expanded={servicesOpen}
               aria-controls="menu-services"
               onClick={() => setServicesOpen((v) => !v)}
@@ -71,18 +71,18 @@ export function Header({ servicesMenu }: { servicesMenu: ServicesMenu }) {
             <div
               id="menu-services"
               hidden={!servicesOpen}
-              className="absolute left-1/2 top-full mt-3 w-[min(56rem,90vw)] -translate-x-[30%] rounded-2xl border border-trait-nuit bg-nuit/95 p-2 shadow-2xl backdrop-blur-xl"
+              className="absolute left-1/2 top-full mt-3 w-[min(56rem,90vw)] -translate-x-[30%] rounded-[1.5rem] border-[1.5px] border-nuit bg-white p-2 shadow-[6px_6px_0_var(--color-nuit)]"
             >
               <div className="grid grid-cols-3 gap-1">
                 {servicesMenu.map(({ pole, links }) => (
-                  <div key={pole.id} className="rounded-xl p-5 transition-colors hover:bg-white/[0.04]">
-                    <p className="text-sm text-sable">Pôle {pole.index}</p>
-                    <p className="mt-1 font-semibold text-white">{pole.name}</p>
-                    <p className="mt-2 text-sm leading-snug text-sable">{pole.promise}</p>
-                    <ul className="mt-4 space-y-1 border-t border-trait-nuit pt-4">
+                  <div key={pole.id} className="rounded-xl p-5 transition-colors hover:bg-brume">
+                    <p className="text-sm text-ardoise">Pôle {pole.index}</p>
+                    <p className="mt-1 font-bold text-nuit">{pole.name}</p>
+                    <p className="mt-2 text-sm leading-snug text-ardoise">{pole.promise}</p>
+                    <ul className="mt-4 space-y-1 border-t border-trait pt-4">
                       {links.map((l) => (
                         <li key={l.href}>
-                          <Link href={l.href} className="block rounded-md py-1.5 text-[0.95rem] text-white/85 hover:text-signal">
+                          <Link href={l.href} className="block rounded-md py-1.5 text-[0.95rem] text-encre hover:text-bleu">
                             {l.label}
                           </Link>
                         </li>
@@ -91,11 +91,11 @@ export function Header({ servicesMenu }: { servicesMenu: ServicesMenu }) {
                   </div>
                 ))}
               </div>
-              <div className="flex items-center justify-between gap-4 border-t border-trait-nuit px-5 py-4">
-                <p className="text-sm text-sable">Vous ne savez pas par où commencer ? L'audit gratuit vous oriente.</p>
+              <div className="flex items-center justify-between gap-4 border-t border-trait px-5 py-4">
+                <p className="text-sm text-ardoise">Vous ne savez pas par où commencer ? L'audit gratuit vous oriente.</p>
                 <div className="flex shrink-0 gap-4 text-sm font-semibold">
-                  <Link href={routes.services} className="link text-white">Tous les services</Link>
-                  <Link href={routes.audit} className="link text-signal">Audit gratuit</Link>
+                  <Link href={routes.services} className="link text-nuit">Tous les services</Link>
+                  <Link href={routes.audit} className="link text-bleu">Audit gratuit</Link>
                 </div>
               </div>
             </div>
@@ -105,7 +105,7 @@ export function Header({ servicesMenu }: { servicesMenu: ServicesMenu }) {
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`rounded-full px-4 py-2 text-[0.95rem] transition-colors hover:text-white ${isActive(item.href) ? "text-white" : "text-white/75"}`}
+              className={`rounded-full px-4 py-2 text-[0.95rem] transition-colors hover:text-nuit ${isActive(item.href) ? "font-semibold text-nuit" : "text-encre/75"}`}
             >
               {item.label}
             </Link>
@@ -131,11 +131,11 @@ export function Header({ servicesMenu }: { servicesMenu: ServicesMenu }) {
       </div>
 
       {/* Menu mobile plein écran */}
-      <div id="menu-mobile" hidden={!menuOpen} className="h-[calc(100dvh-4.5rem)] overflow-y-auto bg-nuit lg:hidden">
+      <div id="menu-mobile" hidden={!menuOpen} className="h-[calc(100dvh-4.5rem)] overflow-y-auto bg-brume lg:hidden">
         <nav aria-label="Navigation mobile" className="shell pb-10 pt-4">
           {servicesMenu.map(({ pole, links }) => (
-            <div key={pole.id} className="border-b border-trait-nuit py-5">
-              <p className="text-sm text-sable">{pole.name}</p>
+            <div key={pole.id} className="border-b border-trait py-5">
+              <p className="text-sm text-ardoise">{pole.name}</p>
               <ul className="mt-2">
                 {links.map((l) => (
                   <li key={l.href}>
@@ -154,7 +154,7 @@ export function Header({ servicesMenu }: { servicesMenu: ServicesMenu }) {
           </ul>
           <div className="mt-4 grid gap-3">
             <Link href={routes.quote} className="btn btn-primary">Demander un devis</Link>
-            <Link href={routes.audit} className="btn btn-ghost">Réaliser mon audit gratuit</Link>
+            <Link href={routes.audit} className="btn btn-light">Réaliser mon audit gratuit</Link>
           </div>
         </nav>
       </div>

@@ -52,8 +52,8 @@ export default async function ServicePage({ params }: Props) {
     <>
       <PageHeader title={s.title} intro={s.intro} crumbs={[{ name: "Services", path: routes.services }, { name: s.navLabel, path: routes.service(s.slug) }]}>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Link href={`${routes.quote}?service=${s.slug}`} className="btn btn-light" data-event="cta_click" data-cta={`service_${s.slug}_devis`}>Demander un devis</Link>
-          <Link href={routes.booking} className="btn btn-ghost" data-event="cta_click" data-cta={`service_${s.slug}_appel`}>Réserver un appel</Link>
+          <Link href={`${routes.quote}?service=${s.slug}`} className="btn btn-primary" data-event="cta_click" data-cta={`service_${s.slug}_devis`}>Demander un devis</Link>
+          <Link href={routes.booking} className="btn btn-light" data-event="cta_click" data-cta={`service_${s.slug}_appel`}>Réserver un appel</Link>
         </div>
       </PageHeader>
 
