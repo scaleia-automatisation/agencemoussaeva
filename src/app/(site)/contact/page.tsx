@@ -1,4 +1,6 @@
+import { Mail } from "lucide-react";
 import { ContactChannels } from "@/components/ContactChannels";
+import { Visuel } from "@/components/Visuel";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHeader } from "@/components/PageHeader";
 import { getSiteSettings } from "@/lib/settings";
@@ -22,6 +24,9 @@ export default async function ContactPage() {
           <div>
             <h2 id="formulaire-contact" className="h-section max-w-[12ch]">Écrivez-nous</h2>
             <p className="lede mt-6 max-w-md text-ardoise">Décrivez votre besoin en quelques lignes. Pour un chiffrage, le <a href="/devis" className="link font-semibold text-encre">configurateur de devis</a> est plus rapide.</p>
+            <div className="card-pop mt-10 hidden aspect-[3/2] max-w-md overflow-hidden rounded-[1.75rem] lg:block">
+              <Visuel cle="contact" alt="Illustration : enveloppe, téléphone et calendrier de rendez-vous" icone={Mail} />
+            </div>
           </div>
           <ContactForm />
         </div>

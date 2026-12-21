@@ -4,15 +4,14 @@
  * avec une icône, jamais une image trompeuse.
  */
 export const visuels = {
-  hero: null,
-  "type-site-vitrine": null,
-  "type-ecommerce": null,
-  "type-application": null,
-  "type-automatisation": null,
-  "type-marketing": null,
-  "type-identite": null,
-  "a-propos": null,
-  contact: null,
+  "type-site-vitrine": "/images/type-site-vitrine.webp",
+  "type-ecommerce": "/images/type-ecommerce.webp",
+  "type-application": "/images/type-application.webp",
+  "type-automatisation": "/images/type-automatisation.webp",
+  "type-marketing": "/images/type-marketing.webp",
+  "type-identite": "/images/type-identite.webp",
+  "a-propos": "/images/a-propos.webp",
+  "contact": "/images/contact.webp",
 } satisfies Record<string, string | null>;
 
 export type CleVisuel = keyof typeof visuels;
