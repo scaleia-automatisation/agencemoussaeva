@@ -5,8 +5,7 @@ export const routes = {
   home: "/",
   services: "/services",
   service: (slug: string) => `/services/${slug}`,
-  projects: "/projets",
-  tools: "/outils",
+  projects: "/realisations",
   blog: "/blog",
   audit: "/audit-gratuit",
   quote: "/devis",
@@ -29,8 +28,7 @@ export function buildServicesMenu(services: ServicePage[]): ServicesMenu {
 }
 
 export const mainNav = [
-  { label: "Projets", href: routes.projects },
-  { label: "Outils", href: routes.tools },
+  { label: "Réalisations", href: routes.projects },
   { label: "Blog", href: routes.blog },
   { label: "À propos", href: routes.about },
   { label: "Contact", href: routes.contact },

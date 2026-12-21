@@ -170,7 +170,7 @@ export async function enregistrerProjet(_: ActionState, fd: FormData): Promise<A
   const row = { ...d, slug: d.slug || slugify(d.nom), technologies: d.technologies.split(",").map((t) => t.trim()).filter(Boolean), resultats_verifies: lines(d.resultats_verifies) };
   const res = id ? await supabase.from("projets").update(row).eq("id", id).select("id").single() : await supabase.from("projets").insert(row).select("id").single();
   if (res.error) return dbError(res.error);
-  refresh("/admin/projets", "/projets");
+  refresh("/admin/projets", "/realisations");
   if (!id) redirect(`/admin/projets/${res.data.id}`);
   return { ok: true };
 }
@@ -188,7 +188,7 @@ export async function enregistrerOutil(_: ActionState, fd: FormData): Promise<Ac
   const row = { ...d, slug: d.slug || slugify(d.nom) };
   const res = id ? await supabase.from("outils").update(row).eq("id", id) : await supabase.from("outils").insert(row);
   if (res.error) return dbError(res.error);
-  refresh("/admin/outils", "/outils");
+  refresh("/admin/outils", "/");
   if (!id) redirect("/admin/outils");
   return { ok: true };
 }

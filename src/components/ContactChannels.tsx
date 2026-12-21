@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CalendarDays, Mail, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 import { getSiteSettings, whatsappHref } from "@/lib/settings";
 import { routes } from "@/lib/nav";
 
@@ -7,21 +8,21 @@ export async function ContactChannels({ whatsappMessage = "Bonjour ACP, je souha
   const { contact: c } = await getSiteSettings();
   const wa = whatsappHref(c.whatsapp, whatsappMessage);
   const channels = [
-    wa && { label: "WhatsApp", value: "Écrire sur WhatsApp", href: wa, event: "whatsapp_click", external: true },
-    c.email && { label: "Email", value: c.email, href: `mailto:${c.email}`, event: "email_click", external: false },
-    c.phone && { label: "Téléphone", value: c.phone, href: `tel:${c.phone.replace(/\s/g, "")}`, event: "phone_click", external: false },
-  ].filter(Boolean) as { label: string; value: string; href: string; event: string; external: boolean }[];
+    wa && { icon: MessageCircle, label: "WhatsApp", value: "Écrire sur WhatsApp", href: wa, event: "whatsapp_click", external: true },
+    c.email && { icon: Mail, label: "Email", value: c.email, href: `mailto:${c.email}`, event: "email_click", external: false },
+    c.phone && { icon: Phone, label: "Téléphone", value: c.phone, href: `tel:${c.phone.replace(/\s/g, "")}`, event: "phone_click", external: false },
+  ].filter(Boolean) as { icon: LucideIcon; label: string; value: string; href: string; event: string; external: boolean }[];
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {channels.map((ch) => (
         <a key={ch.label} href={ch.href} data-event={ch.event} {...(ch.external && { target: "_blank", rel: "noopener noreferrer" })} className="group rounded-[1.5rem] border border-trait bg-white p-6 transition-colors hover:border-bleu">
-          <p className="text-sm text-ardoise">{ch.label}</p>
+          <p className="flex items-center gap-2 text-sm text-ardoise"><ch.icon aria-hidden="true" className="h-4 w-4 text-bleu" />{ch.label}</p>
           <p className="mt-1 break-words text-lg font-semibold group-hover:text-bleu">{ch.value}</p>
         </a>
       ))}
       <Link href={routes.booking} className="group rounded-[1.5rem] border border-trait bg-white p-6 transition-colors hover:border-bleu">
-        <p className="text-sm text-ardoise">Appel découverte</p>
+        <p className="flex items-center gap-2 text-sm text-ardoise"><CalendarDays aria-hidden="true" className="h-4 w-4 text-bleu" />Appel découverte</p>
         <p className="mt-1 text-lg font-semibold group-hover:text-bleu">30 minutes, gratuit</p>
       </Link>
       {channels.length === 0 && (

@@ -9,7 +9,7 @@ const env = (v: string | undefined) => (v && v.trim() !== "" ? v.trim() : null
 export const site = {
   name: "ACP",
   legalName: "Agence de Croissance & Performance",
-  url: (env(process.env.NEXT_PUBLIC_SITE_URL) ?? "http://localhost:3000").replace(/\/$/, ""),
+  url: (env(process.env.NEXT_PUBLIC_SITE_URL) ?? (process.env.VERCEL ? "https://kollab-agence.vercel.app" : "http://localhost:3000")).replace(/\/$/, ""),
   signature: "Développez votre activité. Accélérez votre croissance.",
   signatureSecondary: "Plus de croissance. Moins de contraintes. Plus de performance.",
   promise:
