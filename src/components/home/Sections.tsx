@@ -1,3 +1,4 @@
+import { ArrowRight, Eye, MonitorSmartphone, Ruler, Target, Timer, Users, UsersRound, Wallet, Workflow } from "lucide-react";
 import Link from "next/link";
 import { KeyCluster, type KeyTone } from "@/components/Keys";
 import { Quiz } from "@/components/home/Quiz";
@@ -120,12 +121,12 @@ export async function ServiceCards() {
 
 /* ───────── Frictions ───────── */
 const frictions = [
-  { pain: "Manque de clients", answer: "Un système d'acquisition qui génère des demandes chaque mois, mesuré de bout en bout.", href: routes.service("acquisition-developpement-commercial") },
-  { pain: "Manque de visibilité", answer: "Une marque claire, des réseaux sociaux animés et une présence sur Google et les moteurs IA.", href: routes.service("communication-digitale-visibilite") },
-  { pain: "Du temps perdu sur les tâches répétitives", answer: "Des automatisations qui prennent en charge la saisie, les relances et les réponses fréquentes.", href: routes.service("automatisation-intelligence-artificielle") },
-  { pain: "Des coûts opérationnels trop élevés", answer: "Des processus simplifiés et des outils qui font plus avec les mêmes équipes.", href: routes.service("automatisation-intelligence-artificielle") },
-  { pain: "Des processus de travail inefficaces", answer: "Un audit de votre organisation et une feuille de route d'amélioration priorisée.", href: routes.service("conseil-transformation-entreprises") },
-  { pain: "Difficile de digitaliser son activité", answer: "Un site, une boutique ou une application sur mesure, et un accompagnement pour l'adopter.", href: routes.service("creation-web-solutions-digitales") },
+  { icon: Users, pain: "Manque de clients", answer: "Un système d'acquisition qui génère des demandes chaque mois, mesuré de bout en bout.", href: routes.service("acquisition-developpement-commercial") },
+  { icon: Eye, pain: "Manque de visibilité", answer: "Une marque claire, des réseaux sociaux animés et une présence sur Google et les moteurs IA.", href: routes.service("communication-digitale-visibilite") },
+  { icon: Timer, pain: "Du temps perdu sur les tâches répétitives", answer: "Des automatisations qui prennent en charge la saisie, les relances et les réponses fréquentes.", href: routes.service("automatisation-intelligence-artificielle") },
+  { icon: Wallet, pain: "Des coûts opérationnels trop élevés", answer: "Des processus simplifiés et des outils qui font plus avec les mêmes équipes.", href: routes.service("automatisation-intelligence-artificielle") },
+  { icon: Workflow, pain: "Des processus de travail inefficaces", answer: "Un audit de votre organisation et une feuille de route d'amélioration priorisée.", href: routes.service("conseil-transformation-entreprises") },
+  { icon: MonitorSmartphone, pain: "Difficile de digitaliser son activité", answer: "Un site, une boutique ou une application sur mesure, et un accompagnement pour l'adopter.", href: routes.service("creation-web-solutions-digitales") },
 ];
 
 export function Frictions() {
@@ -137,9 +138,10 @@ export function Frictions() {
           {frictions.map((f) => (
             <li key={f.pain}>
               <Link href={f.href} className="group flex h-full flex-col rounded-[1.75rem] border-[1.5px] border-encre/15 bg-brume p-7 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-nuit hover:shadow-[6px_6px_0_var(--color-nuit)]">
-                <span className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight">{f.pain}</span>
+                <f.icon aria-hidden="true" className="h-7 w-7 text-bleu" strokeWidth={1.75} />
+                <span className="mt-4 font-[family-name:var(--font-display)] text-xl font-bold tracking-tight">{f.pain}</span>
                 <span className="mt-3 text-ardoise">{f.answer}</span>
-                <span className="mt-auto pt-6 text-sm font-semibold text-bleu">Voir la solution</span>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-bleu">Voir la solution <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
               </Link>
             </li>
           ))}
@@ -151,10 +153,10 @@ export function Frictions() {
 
 /* ───────── Pourquoi ACP ───────── */
 const reasons = [
-  { title: "Orientés résultats", text: "Chaque action part d'un objectif mesurable : demandes reçues, ventes, heures gagnées. Nous suivons ces indicateurs avec vous." },
-  { title: "Une équipe, toutes les compétences", text: "Marketing, web, automatisation et IA sous le même toit. Vous n'avez plus à coordonner plusieurs prestataires." },
-  { title: "Des solutions à votre mesure", text: "Nous partons de votre réalité : votre marché, votre budget, vos outils. Pas de solution standard plaquée sur votre entreprise." },
-  { title: "La transparence comme règle", text: "Des estimations claires, des hypothèses écrites, et uniquement des résultats vérifiés dans nos études de cas." },
+  { icon: Target, title: "Orientés résultats", text: "Chaque action part d'un objectif mesurable : demandes reçues, ventes, heures gagnées. Nous suivons ces indicateurs avec vous." },
+  { icon: UsersRound, title: "Une équipe, toutes les compétences", text: "Marketing, web, automatisation et IA sous le même toit. Vous n'avez plus à coordonner plusieurs prestataires." },
+  { icon: Ruler, title: "Des solutions à votre mesure", text: "Nous partons de votre réalité : votre marché, votre budget, vos outils. Pas de solution standard plaquée sur votre entreprise." },
+  { icon: Eye, title: "La transparence comme règle", text: "Des estimations claires, des hypothèses écrites, et uniquement des résultats vérifiés dans nos études de cas." },
 ];
 
 export function WhyAcp() {
@@ -169,7 +171,10 @@ export function WhyAcp() {
         <dl className="grid gap-6 sm:grid-cols-2">
           {reasons.map((r) => (
             <div key={r.title} className="card-pop p-8">
-              <dt className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight">{r.title}</dt>
+              <dt className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight">
+                <span className="mb-5 grid h-12 w-12 place-items-center rounded-xl border-[1.5px] border-nuit bg-ciel"><r.icon aria-hidden="true" className="h-6 w-6 text-bleu-fonce" strokeWidth={1.75} /></span>
+                {r.title}
+              </dt>
               <dd className="mt-3 text-ardoise">{r.text}</dd>
             </div>
           ))}

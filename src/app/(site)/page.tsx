@@ -31,7 +31,7 @@ export default async function HomePage() {
 
       <section className="py-24 sm:py-32" aria-labelledby="projets-titre">
         <div className="shell">
-          <SectionHead id="projets-titre" title="Nos projets et réalisations" link={publishedProjects.length ? { href: routes.projects, label: "Tous les projets" } : undefined} />
+          <SectionHead id="projets-titre" title="Nos réalisations" link={{ href: routes.projects, label: "Voir nos réalisations" }} />
           <div className="mt-12"><ProjectsGallery projects={publishedProjects.slice(0, 4)} /></div>
         </div>
       </section>

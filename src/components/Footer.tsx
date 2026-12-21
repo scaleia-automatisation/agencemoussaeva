@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { SocialIcon } from "./SocialIcon";
 import { site } from "@/config/site";
 import type { SiteSettings } from "@/lib/settings";
 import { legalNav, mainNav, routes, type ServicesMenu } from "@/lib/nav";
@@ -22,9 +23,14 @@ export function Footer({ settings, servicesMenu }: { settings: SiteSettings; ser
               {c.openingHours && <p className="text-sable">{c.openingHours}</p>}
             </address>
             {settings.social.length > 0 && (
-              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <ul className="mt-6 flex flex-wrap gap-3">
                 {settings.social.map((s) => (
-                  <li key={s.label}><a className="link text-sable hover:text-white" href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
+                  <li key={s.label}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} (nouvel onglet)`} title={s.label}
+                      className="grid h-11 w-11 place-items-center rounded-xl border-[1.5px] border-white/25 text-white/85 transition-colors hover:border-signal hover:bg-signal hover:text-nuit">
+                      <SocialIcon reseau={s.label} />
+                    </a>
+                  </li>
                 ))}
               </ul>
             )}

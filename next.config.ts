@@ -10,6 +10,12 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["@react-pdf/renderer"],
+  async redirects() {
+    return [
+      { source: "/projets", destination: "/realisations", permanent: true },
+      { source: "/outils", destination: "/realisations", permanent: true },
+    ];
+  },
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
