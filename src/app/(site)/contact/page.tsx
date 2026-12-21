@@ -1,6 +1,6 @@
 import { ContactChannels } from "@/components/ContactChannels";
 import { PageHeader } from "@/components/PageHeader";
-import { site } from "@/config/site";
+import { getSiteSettings } from "@/lib/settings";
 import { routes } from "@/lib/nav";
 import { pageMetadata } from "@/lib/seo";
 
@@ -10,8 +10,8 @@ export const metadata = pageMetadata({
   path: routes.contact,
 });
 
-export default function ContactPage() {
-  const c = site.contact;
+export default async function ContactPage() {
+  const { contact: c } = await getSiteSettings();
   const place = [c.street, c.city, c.country].filter(Boolean).join(", ");
   return (
     <>

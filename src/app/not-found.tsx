@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { getSiteSettings } from "@/lib/settings";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const settings = await getSiteSettings();
   return (
     <>
       <Header />
@@ -16,7 +18,7 @@ export default function NotFound() {
           </div>
         </div>
       </main>
-      <Footer />
+      <Footer settings={settings} />
     </>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { whatsappLink } from "@/config/site";
+import { whatsappHref } from "@/lib/whatsapp";
 
 const messages: [RegExp, string][] = [
   [/^\/services\/acquisition/, "Bonjour ACP, je souhaite attirer plus de clients. Pouvons-nous en parler ?"],
@@ -14,10 +14,10 @@ const messages: [RegExp, string][] = [
 ];
 
 /** Bouton WhatsApp flottant. Masqué tant qu'aucun numéro n'est configuré : pas de faux contact. */
-export function WhatsAppButton() {
+export function WhatsAppButton({ number }: { number: string | null }) {
   const pathname = usePathname();
   const message = messages.find(([re]) => re.test(pathname))?.[1] ?? "Bonjour ACP, je souhaite échanger sur mon projet.";
-  const href = whatsappLink(message);
+  const href = whatsappHref(number, message);
   if (!href) return null;
   return (
     <a
