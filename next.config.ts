@@ -9,6 +9,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["@react-pdf/renderer"],
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {

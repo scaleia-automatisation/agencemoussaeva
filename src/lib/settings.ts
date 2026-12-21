@@ -22,6 +22,11 @@ export const settingsSchemas = {
     youtube: z.string().trim().url().nullable().or(z.literal("").transform(() => null)),
   }),
   legal: z.object({ raison_sociale: opt, forme_juridique: opt, rccm: opt, ninea: opt, directeur_publication: opt, hebergeur: opt }),
+  devis: z.object({
+    fourchettes_budget: z.string().transform((v) => v.split("\n").map((l) => l.trim()).filter(Boolean)).pipe(z.array(z.string().max(80)).min(1, "Au moins une fourchette").max(12)),
+    validite_jours: z.string().trim().transform((v) => (v === "" ? null : Number(v))).pipe(z.number().int("Nombre entier").min(1).max(365).nullable()),
+    conditions_par_defaut: z.string().trim().max(2000),
+  }),
 } as const;
 export type SettingsKey = keyof typeof settingsSchemas;
 
@@ -68,6 +73,25 @@ async function load(): Promise<SiteSettings> {
 }
 
 export const SETTINGS_TAG = "parametres-site";
+
+/** Paramètres du configurateur de devis (fourchettes de budget en FCFA, validité, conditions). */
+export interface DevisSettings { fourchettes: string[]; validiteJours: number | null; conditions: string }
+const devisParDefaut: DevisSettings = { fourchettes: ["À définir ensemble"], validiteJours: null, conditions: "" };
+async function loadDevis(): Promise<DevisSettings> {
+  if (!supabaseConfigured) return devisParDefaut;
+  try {
+    const { data } = await createPublicClient().from("parametres_site").select("valeur").eq("cle", "devis").maybeSingle();
+    const v = (data?.valeur ?? {}) as { fourchettes_budget?: string[]; validite_jours?: number | null; conditions_par_defaut?: string };
+    return {
+      fourchettes: Array.isArray(v.fourchettes_budget) && v.fourchettes_budget.length ? v.fourchettes_budget : devisParDefaut.fourchettes,
+      validiteJours: typeof v.validite_jours === "number" ? v.validite_jours : null,
+      conditions: typeof v.conditions_par_defaut === "string" ? v.conditions_par_defaut : "",
+    };
+  } catch {
+    return devisParDefaut;
+  }
+}
+export const getDevisSettings = unstable_cache(loadDevis, ["parametres-devis"], { revalidate: 300, tags: ["parametres-site"] });
 export const getSiteSettings = unstable_cache(load, ["parametres-site"], { revalidate: 300, tags: [SETTINGS_TAG] });
 
 export { whatsappHref } from "./whatsapp";
