@@ -7,9 +7,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "admin:create": "node --env-file=.env.local scripts/create-admin.ts",
+    "db:apply": "bash -c 'set -a; . ./.env.local; set +a; scripts/db-apply.sh supabase/migrations/*.sql'",
+    "db:seed:generate": "node scripts/generate-seed.ts > supabase/migrations/20261221010100_donnees_initiales.sql",
+    "test:rls": "bash -c 'set -a; . ./.env.local; set +a; scripts/test-rls.sh'"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -20,7 +26,9 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "playwright-core": "^1.66.1",
     "tailwindcss": "4.3.5",
     "typescript": "^5"
-  }
+  },
+  "type": "module"
 }

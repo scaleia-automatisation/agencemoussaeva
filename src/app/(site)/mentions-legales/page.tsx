@@ -1,12 +1,12 @@
 import { Fill, LegalPage } from "@/components/LegalPage";
-import { site } from "@/config/site";
+import { getSiteSettings } from "@/lib/settings";
 import { routes } from "@/lib/nav";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({ title: "Mentions légales", description: "Mentions légales du site ACP, Agence de Croissance & Performance.", path: routes.legal });
 
-export default function Page() {
-  const l = site.legal, c = site.contact;
+export default async function Page() {
+  const { legal: l, contact: c } = await getSiteSettings();
   return (
     <LegalPage title="Mentions légales" path={routes.legal} updated="à dater lors de la validation">
       <div><h2>Éditeur du site</h2>

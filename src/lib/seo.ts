@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/config/site";
+import type { SiteSettings } from "./settings";
 
 export function pageMetadata(opts: { title: string; description: string; path: string; noindex?: boolean }): Metadata {
   const url = `${site.url}${opts.path === "/" ? "" : opts.path}`;
@@ -14,8 +15,8 @@ export function pageMetadata(opts: { title: string; description: string; path: s
 }
 
 /** Données structurées Organization + ProfessionalService, limitées aux champs renseignés. */
-export function organizationJsonLd() {
-  const c = site.contact;
+export function organizationJsonLd(settings: SiteSettings) {
+  const c = settings.contact;
   const address =
     c.city || c.street || c.country
       ? {
@@ -39,7 +40,7 @@ export function organizationJsonLd() {
     ...(c.email && { email: c.email }),
     ...(c.phone && { telephone: c.phone }),
     ...(address && { address }),
-    ...(site.social.length > 0 && { sameAs: site.social.map((s) => s.href) }),
+    ...(settings.social.length > 0 && { sameAs: settings.social.map((s) => s.href) }),
   };
 }
 

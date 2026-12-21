@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { site, whatsappLink } from "@/config/site";
+import { getSiteSettings, whatsappHref } from "@/lib/settings";
 import { routes } from "@/lib/nav";
 
 /** Canaux de contact réellement configurés. Signale clairement ceux qui restent à renseigner. */
-export function ContactChannels({ whatsappMessage = "Bonjour ACP, je souhaite échanger sur mon projet." }: { whatsappMessage?: string }) {
-  const wa = whatsappLink(whatsappMessage);
-  const c = site.contact;
+export async function ContactChannels({ whatsappMessage = "Bonjour ACP, je souhaite échanger sur mon projet." }: { whatsappMessage?: string }) {
+  const { contact: c } = await getSiteSettings();
+  const wa = whatsappHref(c.whatsapp, whatsappMessage);
   const channels = [
     wa && { label: "WhatsApp", value: "Écrire sur WhatsApp", href: wa, event: "whatsapp_click", external: true },
     c.email && { label: "Email", value: c.email, href: `mailto:${c.email}`, event: "email_click", external: false },

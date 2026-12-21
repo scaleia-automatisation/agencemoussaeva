@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { site } from "@/config/site";
+import type { SiteSettings } from "@/lib/settings";
 import { legalNav, mainNav, routes, servicesMenu } from "@/lib/nav";
 
-export function Footer() {
-  const c = site.contact;
+export function Footer({ settings }: { settings: SiteSettings }) {
+  const c = settings.contact;
   const place = [c.street, c.city, c.country].filter(Boolean).join(", ");
   const year = new Date().getFullYear();
   return (
@@ -20,9 +21,9 @@ export function Footer() {
               {c.email && <p><a className="link" href={`mailto:${c.email}`}>{c.email}</a></p>}
               {c.openingHours && <p className="text-sable">{c.openingHours}</p>}
             </address>
-            {site.social.length > 0 && (
+            {settings.social.length > 0 && (
               <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                {site.social.map((s) => (
+                {settings.social.map((s) => (
                   <li key={s.label}><a className="link text-sable hover:text-white" href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
                 ))}
               </ul>
