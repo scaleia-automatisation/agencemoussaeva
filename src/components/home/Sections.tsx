@@ -54,11 +54,11 @@ export async function QuizSection() {
 
 /* ───────── Les services, en grandes cartes colorées ───────── */
 const look: Record<string, { card: string; key: KeyTone; word: string; dark?: boolean }> = {
-  "acquisition-developpement-commercial": { card: "bg-[linear-gradient(135deg,#e4edff,#bfd3ff)]", key: "bleu", word: "Leads" },
-  "communication-digitale-visibilite": { card: "bg-[linear-gradient(135deg,#e2f9fd,#aee8f3)]", key: "lilas", word: "Social" },
-  "creation-web-solutions-digitales": { card: "bg-[linear-gradient(135deg,#efecff,#d2caff)]", key: "blanc", word: "Web" },
-  "automatisation-intelligence-artificielle": { card: "bg-[radial-gradient(80%_90%_at_85%_50%,#0f3a52,#080b12_70%)]", key: "signal", word: "IA", dark: true },
-  "conseil-transformation-entreprises": { card: "bg-[linear-gradient(135deg,#ffffff,#e6ebf2)]", key: "nuit", word: "Plan" },
+  "acquisition-developpement-commercial": { card: "bg-[linear-gradient(135deg,#ffeadf,#ffc6a9)]", key: "bleu", word: "Leads" },
+  "communication-digitale-visibilite": { card: "bg-[linear-gradient(135deg,#ffe8ef,#ffbccf)]", key: "lilas", word: "Social" },
+  "creation-web-solutions-digitales": { card: "bg-[linear-gradient(135deg,#fff4de,#ffd894)]", key: "blanc", word: "Web" },
+  "automatisation-intelligence-artificielle": { card: "bg-[radial-gradient(80%_90%_at_85%_50%,#5a2414,#080b12_70%)]", key: "signal", word: "IA", dark: true },
+  "conseil-transformation-entreprises": { card: "bg-[linear-gradient(135deg,#ffffff,#f7e9e1)]", key: "nuit", word: "Plan" },
 };
 
 function ServiceCard({ s, flip, anchor }: { s: ServicePage; flip: boolean; anchor?: string }) {

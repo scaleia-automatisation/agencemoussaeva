@@ -24,7 +24,7 @@ export default async function ServicesPage() {
         crumbs={[{ name: "Services", path: routes.services }]}
       />
       {poles.map((p, i) => (
-        <section key={p.id} id={`pole-${p.id}`} className={`${i % 2 ? "bg-white" : "bg-brume"} scroll-mt-20 py-20 sm:py-28`} aria-labelledby={`t-${p.id}`} style={{ ["--glyph-bg" as string]: i % 2 ? "#fff" : "#F4F6F9" }}>
+        <section key={p.id} id={`pole-${p.id}`} className={`${i % 2 ? "bg-white" : "bg-brume"} scroll-mt-20 py-20 sm:py-28`} aria-labelledby={`t-${p.id}`} style={{ ["--glyph-bg" as string]: i % 2 ? "#fff" : "#FFF5EF" }}>
           <div className="shell grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
             <div>
               <p className="text-sm tabular-nums text-ardoise">Pôle {p.index}</p>

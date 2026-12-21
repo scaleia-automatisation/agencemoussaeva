@@ -7,7 +7,7 @@ export function Scribble({ children }: { children: React.ReactNode }) {
         <path
           d="M4 16 C 60 6, 140 4, 296 10 M 30 20 C 110 13, 200 12, 270 15"
           fill="none"
-          stroke="#00B8D9"
+          stroke="#FF7A45"
           strokeWidth="5"
           strokeLinecap="round"
           className="anim-draw"

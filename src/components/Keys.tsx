@@ -9,11 +9,11 @@ import type { CSSProperties, ReactNode } from "react";
 export type KeyTone = "bleu" | "signal" | "blanc" | "nuit" | "lilas";
 
 const tones: Record<KeyTone, { top: string; side: string; text: string }> = {
-  bleu: { top: "linear-gradient(135deg,#4a86f5,#2563eb 70%)", side: "#173a9e", text: "#fff" },
-  signal: { top: "linear-gradient(135deg,#5fdcef,#00b8d9 70%)", side: "#00788f", text: "#080b12" },
-  blanc: { top: "linear-gradient(135deg,#ffffff,#e8edf5 75%)", side: "#aeb9ca", text: "#080b12" },
+  bleu: { top: "linear-gradient(135deg,#ff8f63,#e04a26 70%)", side: "#962c12", text: "#fff" },
+  signal: { top: "linear-gradient(135deg,#ffb3c8,#ff7398 70%)", side: "#b8365c", text: "#080b12" },
+  blanc: { top: "linear-gradient(135deg,#ffffff,#f6ebe4 75%)", side: "#cbb2a5", text: "#080b12" },
   nuit: { top: "linear-gradient(135deg,#2a3446,#18202d 70%)", side: "#020306", text: "#fff" },
-  lilas: { top: "linear-gradient(135deg,#efecff,#c9c2ff 75%)", side: "#8478d8", text: "#080b12" },
+  lilas: { top: "linear-gradient(135deg,#fff1cf,#ffcf70 75%)", side: "#c18a22", text: "#080b12" },
 };
 
 function depth(color: string, px: number) {

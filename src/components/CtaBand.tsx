@@ -11,8 +11,8 @@ export function CtaBand({
   return (
     <section className="py-20 sm:py-28" aria-labelledby={`cta-${ctaId}`}>
       <div className="shell">
-        <div className="on-dark relative isolate grid items-center gap-8 overflow-hidden rounded-[2.25rem] border-[1.5px] border-nuit bg-[linear-gradient(120deg,#1d4ed8_0%,#2563eb_45%,#0b78ae_100%)] p-8 text-white shadow-[8px_8px_0_var(--color-nuit)] sm:p-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-          <div className="bloom right-[-10%] top-[-30%] h-[24rem] w-[24rem] bg-signal/50" />
+        <div className="on-dark relative isolate grid items-center gap-8 overflow-hidden rounded-[2.25rem] border-[1.5px] border-nuit bg-[linear-gradient(120deg,#c8381f_0%,#cc3540_50%,#c92d5e_100%)] p-8 text-white shadow-[8px_8px_0_var(--color-nuit)] sm:p-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <div className="bloom right-[-10%] top-[-30%] h-[24rem] w-[24rem] bg-lilas/60" />
           <div>
             <h2 id={`cta-${ctaId}`} className="h-section max-w-[18ch]">{title}</h2>
             <p className="lede mt-6 max-w-xl text-white/85">{text}</p>

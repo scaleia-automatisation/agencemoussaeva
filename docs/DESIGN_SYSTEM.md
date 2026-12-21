@@ -12,6 +12,8 @@
 
 ## Refonte « Les Touches » (inspirée de la DA Growth Room, sans reprise de ses textes, images ni code)
 
+Palette chaude choisie par le client (décision du 21/12/2026) : fond crème #FFF5EF, action brique #C8381F, accent orangé #FF7A45, halos pêche, rose et abricot. Les noms de jetons (`bleu`, `signal`…) sont conservés pour ne pas toucher au code.
+
 - Fond clair `brume` avec halos flous (`.bloom` : ciel, lagon, lilas) et un grain léger sur toute la page.
 - Titres en Bricolage Grotesque (700 à 800), texte courant en Manrope.
 - Boutons pilules à bordure `nuit` et ombre décalée franche (`.btn-primary` dégradé bleu, `.btn-light` blanc) ; ils s'enfoncent au clic comme une touche. Sur fond sombre (`.on-dark`), l'ombre passe en `signal`.
