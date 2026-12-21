@@ -1,7 +1,7 @@
 import { CtaBand } from "@/components/CtaBand";
 import { PageHeader } from "@/components/PageHeader";
 import { ProjectsGallery } from "@/components/ProjectsGallery";
-import { publishedProjects } from "@/lib/content/collections";
+import { getProjects } from "@/lib/catalog";
 import { routes } from "@/lib/nav";
 import { pageMetadata } from "@/lib/seo";
 
@@ -11,7 +11,8 @@ export const metadata = pageMetadata({
   path: routes.projects,
 });
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const publishedProjects = await getProjects();
   return (
     <>
       <PageHeader title="Nos projets et réalisations" intro="Chaque réalisation présente le contexte, l'objectif, la solution apportée et uniquement des résultats vérifiés." crumbs={[{ name: "Projets", path: routes.projects }]} />

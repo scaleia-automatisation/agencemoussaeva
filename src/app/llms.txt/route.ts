@@ -1,12 +1,13 @@
 import { site } from "@/config/site";
 import { poles } from "@/lib/content/poles";
-import { servicesByPole } from "@/lib/content/services";
+import { getServicesByPole } from "@/lib/catalog";
 import { routes } from "@/lib/nav";
 
-export const dynamic = "force-static";
+export const revalidate = 3600;
 
 /** llms.txt : présentation factuelle d'ACP pour les moteurs de réponse IA. */
-export function GET() {
+export async function GET() {
+  const servicesByPole = await getServicesByPole();
   const lines = [
     `# ${site.name} — ${site.legalName}`,
     "",

@@ -5,7 +5,8 @@ import { Hero } from "@/components/home/Hero";
 import { ProjectsGallery } from "@/components/ProjectsGallery";
 import { SectionHead } from "@/components/SectionHead";
 import { ToolsGrid } from "@/components/ToolsGrid";
-import { publishedArticles, publishedProjects, publishedTestimonials, publishedTools } from "@/lib/content/collections";
+import { publishedArticles } from "@/lib/content/collections";
+import { getProjects, getTestimonials, getTools } from "@/lib/catalog";
 import { routes } from "@/lib/nav";
 import { pageMetadata } from "@/lib/seo";
 
@@ -16,8 +17,9 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-export default function HomePage() {
+export default async function HomePage() {
   const articles = publishedArticles.slice(0, 3);
+  const [publishedProjects, publishedTools, publishedTestimonials] = await Promise.all([getProjects(), getTools(), getTestimonials()]);
   return (
     <>
       <Hero />

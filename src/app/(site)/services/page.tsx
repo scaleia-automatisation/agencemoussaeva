@@ -2,9 +2,9 @@ import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHeader } from "@/components/PageHeader";
 import { PoleGlyph } from "@/components/PoleGlyph";
-import { priceLabel } from "@/components/PriceTag";
+import { prestationPrice } from "@/components/PriceTag";
 import { poles } from "@/lib/content/poles";
-import { servicesByPole } from "@/lib/content/services";
+import { getServicesByPole } from "@/lib/catalog";
 import { routes } from "@/lib/nav";
 import { pageMetadata } from "@/lib/seo";
 
@@ -14,7 +14,8 @@ export const metadata = pageMetadata({
   path: routes.services,
 });
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const servicesByPole = await getServicesByPole();
   return (
     <>
       <PageHeader
@@ -40,7 +41,7 @@ export default function ServicesPage() {
                     {s.prestations.filter((x) => x.active).map((x) => (
                       <li key={x.id} className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                         <span><span className="font-medium">{x.name}</span><span className="text-ardoise"> : {x.summary}</span></span>
-                        <span className="shrink-0 text-sm text-ardoise">{priceLabel(x.pricing)}</span>
+                        <span className="shrink-0 text-sm text-ardoise">{prestationPrice(x)}</span>
                       </li>
                     ))}
                   </ul>

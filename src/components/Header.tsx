@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
-import { mainNav, routes, servicesMenu } from "@/lib/nav";
+import { mainNav, routes, type ServicesMenu } from "@/lib/nav";
 
 /** Pages dont l'en-tête démarre sur un fond sombre (hero ou bandeau de page). */
-export function Header() {
+export function Header({ servicesMenu }: { servicesMenu: ServicesMenu }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);

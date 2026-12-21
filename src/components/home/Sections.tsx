@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PoleGlyph } from "@/components/PoleGlyph";
 import { poles } from "@/lib/content/poles";
-import { servicesByPole } from "@/lib/content/services";
+import { getServicesByPole } from "@/lib/catalog";
 import { routes } from "@/lib/nav";
 
 const frictions = [
@@ -53,7 +53,8 @@ export function Frictions() {
   );
 }
 
-export function Poles() {
+export async function Poles() {
+  const servicesByPole = await getServicesByPole();
   return (
     <section className="bg-white py-24 sm:py-32" aria-labelledby="poles-titre" style={{ ["--glyph-bg" as string]: "#fff" }}>
       <div className="shell">
