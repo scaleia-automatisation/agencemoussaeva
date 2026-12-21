@@ -1,4 +1,5 @@
 import { ContactChannels } from "@/components/ContactChannels";
+import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHeader } from "@/components/PageHeader";
 import { getSiteSettings } from "@/lib/settings";
 import { routes } from "@/lib/nav";
@@ -16,6 +17,15 @@ export default async function ContactPage() {
   return (
     <>
       <PageHeader title="Parlons de votre projet" intro="Choisissez le canal qui vous convient. Nous répondons rapidement, en français, avec des réponses concrètes." crumbs={[{ name: "Contact", path: routes.contact }]} />
+      <section className="py-20 sm:py-28" aria-labelledby="formulaire-contact">
+        <div className="shell grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div>
+            <h2 id="formulaire-contact" className="h-section max-w-[12ch]">Écrivez-nous</h2>
+            <p className="lede mt-6 max-w-md text-ardoise">Décrivez votre besoin en quelques lignes. Pour un chiffrage, le <a href="/devis" className="link font-semibold text-encre">configurateur de devis</a> est plus rapide.</p>
+          </div>
+          <ContactForm />
+        </div>
+      </section>
       <section className="bg-white py-20 sm:py-28">
         <div className="shell">
           <ContactChannels />

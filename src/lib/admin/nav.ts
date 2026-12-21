@@ -15,7 +15,7 @@ const EDITION: Role[] = ["admin", "editeur"];
 export const adminSections: AdminSection[] = [
   { slug: "", label: "Tableau de bord", roles: ALL },
   { slug: "prospects", label: "Prospects / CRM", roles: VENTE, bloc: 6, contenu: ["Vue liste et vue pipeline", "Recherche, filtres, tri, export", "Notes, responsable, historique des interactions", "Déduplication par email et téléphone"] },
-  { slug: "devis", label: "Demandes de devis", roles: VENTE, bloc: 4, contenu: ["Tableau des demandes et statuts", "Lignes, quantités, remises, conditions", "Versions et PDF", "Envoi email et partage WhatsApp"] },
+  { slug: "devis", label: "Demandes de devis", roles: VENTE },
   { slug: "audits", label: "Audits", roles: VENTE, bloc: 5, contenu: ["Liste des audits", "Rapport IA modifiable et validation", "PDF et renvoi"] },
   { slug: "rendez-vous", label: "Rendez-vous", roles: VENTE, bloc: 7, contenu: ["Agenda synchronisé Google Calendar", "Disponibilités, annulations, rappels"] },
   { slug: "tunnel", label: "Tunnel de conversion", roles: ALL, bloc: 8, contenu: ["Étapes et abandons par formulaire", "Conversions par source et campagne"] },

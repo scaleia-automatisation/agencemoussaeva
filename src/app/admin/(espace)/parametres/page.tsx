@@ -1,5 +1,5 @@
 import { majParametres } from "@/app/admin/actions";
-import { ActionForm, Field } from "@/components/admin/forms";
+import { ActionForm, Field, TextArea } from "@/components/admin/forms";
 import { requireRole } from "@/lib/admin/auth";
 
 export const metadata = { title: "Paramètres" };
@@ -11,6 +11,7 @@ export default async function SettingsPage() {
   const { data } = await supabase.from("parametres_site").select("cle, valeur, updated_at");
   const v = (cle: string) => ((data ?? []).find((r) => r.cle === cle)?.valeur ?? {}) as V;
   const id = v("identite"), c = v("contact"), r = v("reseaux_sociaux"), l = v("legal");
+  const d = ((data ?? []).find((x) => x.cle === "devis")?.valeur ?? {}) as { fourchettes_budget?: string[]; validite_jours?: number | null; conditions_par_defaut?: string };
   const card = "rounded-2xl border border-trait bg-white p-6 sm:p-8";
   const grid = "mt-6 grid gap-4 sm:grid-cols-2";
 
@@ -59,6 +60,18 @@ export default async function SettingsPage() {
               <Field name="ninea" label="NINEA" defaultValue={l.ninea} />
               <Field name="directeur_publication" label="Directeur de la publication" defaultValue={l.directeur_publication} />
               <Field name="hebergeur" label="Hébergeur (nom, adresse, contact)" defaultValue={l.hebergeur} />
+            </div>
+          </ActionForm>
+        </section>
+
+        <section className={card} aria-labelledby="p-devis">
+          <h2 id="p-devis" className="text-xl">Devis</h2>
+          <ActionForm action={majParametres} submitLabel="Enregistrer les paramètres de devis">
+            <input type="hidden" name="cle" value="devis" />
+            <div className="mt-6 grid gap-4">
+              <TextArea name="fourchettes_budget" label="Fourchettes de budget proposées (une par ligne)" defaultValue={(d.fourchettes_budget ?? []).join("\n")} rows={6} />
+              <Field name="validite_jours" label="Validité des devis (jours)" type="number" defaultValue={d.validite_jours == null ? "" : String(d.validite_jours)} hint="Laisser vide pour ne pas afficher de durée de validité." />
+              <TextArea name="conditions_par_defaut" label="Conditions par défaut imprimées sur les devis" defaultValue={d.conditions_par_defaut ?? ""} rows={4} hint="Ex. modalités de paiement, acompte. Laisser vide si non défini." />
             </div>
           </ActionForm>
         </section>

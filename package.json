@@ -11,9 +11,13 @@
     "admin:create": "node --env-file=.env.local scripts/create-admin.ts",
     "db:apply": "bash -c 'set -a; . ./.env.local; set +a; scripts/db-apply.sh supabase/migrations/*.sql'",
     "db:seed:generate": "node scripts/generate-seed.ts > supabase/migrations/20261221010100_donnees_initiales.sql",
-    "test:rls": "bash -c 'set -a; . ./.env.local; set +a; scripts/test-rls.sh'"
+    "test:rls": "bash -c 'set -a; . ./.env.local; set +a; scripts/test-rls.sh'",
+    "test:devis": "node --test scripts/test-devis-engine.ts",
+    "test:formulaires": "node scripts/test-formulaires-e2e.mjs",
+    "recette:comptes": "node --env-file=.env.local scripts/recette-comptes.mjs"
   },
   "dependencies": {
+    "@react-pdf/renderer": "^4.9.2",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.1",
     "next": "16.5.3",
